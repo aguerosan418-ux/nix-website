@@ -2,53 +2,54 @@
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
-  const { getCollection } = await import('astro:content');
-  const posts = await getCollection('blog');
+  const modules = import.meta.glob('../../content/blog/*.{md,mdx}', { eager: false });
+  const posts = Object.entries(modules).map(([filepath, loader]) => ({
+    filepath,
+    loader,
+    slug: filepath.split('/').pop().replace(/\.(md|mdx)$/, ''),
+  }));
   
-  // Sort by date descending
-  posts.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
-  
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
+  return posts.map(({ slug, loader }) => ({
+    params: { slug },
+    props: { slug, loader },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await post.render();
+const { slug, loader } = Astro.props;
+const post = await loader();
+const { default: Content, frontmatter } = post;
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout title={frontmatter.title} description={frontmatter.description}>
   <article class="pt-32 pb-24">
     <div class="container-main max-w-3xl mx-auto">
-      <!-- Breadcrumb -->
       <a href="/blog" class="inline-flex items-center gap-2 text-dark-400 hover:text-nix-300 text-sm transition-colors mb-8">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
         Back to Blog
       </a>
 
-      <!-- Header -->
       <header class="mb-10">
         <div class="flex items-center gap-3 text-xs text-dark-400 mb-4">
-          <time datetime={post.data.pubDate.toISOString()}>
-            {new Intl.DateTimeFormat('en-US', { dateStyle: 'long' }).format(post.data.pubDate)}
+          <time datetime={frontmatter.pubDate instanceof Date ? frontmatter.pubDate.toISOString() : frontmatter.pubDate}>
+            {new Intl.DateTimeFormat('en-US', { dateStyle: 'long' }).format(
+              frontmatter.pubDate instanceof Date ? frontmatter.pubDate : new Date(frontmatter.pubDate)
+            )}
           </time>
-          <span>·</span>
-          <span class="px-2.5 py-1 rounded-md bg-nix-500/10 text-nix-300">{post.data.category}</span>
+          <span>-</span>
+          <span class="px-2.5 py-1 rounded-md bg-nix-500/10 text-nix-300">{frontmatter.category}</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-bold text-white leading-tight">{post.data.title}</h1>
-        <p class="mt-4 text-dark-300 text-lg leading-relaxed">{post.data.description}</p>
+        <h1 class="text-3xl md:text-5xl font-bold text-white leading-tight">{frontmatter.title}</h1>
+        <p class="mt-4 text-dark-300 text-lg leading-relaxed">{frontmatter.description}</p>
         <div class="flex items-center gap-3 mt-6 text-sm">
           <div class="w-8 h-8 rounded-full bg-gradient-to-br from-nix-400 to-nix-600 flex items-center justify-center text-white text-xs font-bold">
-            {post.data.author.split(' ').map((n: string) => n[0]).join('').slice(0, 2)}
+            {frontmatter.author.split(' ').map((n) => n[0]).join('').slice(0, 2)}
           </div>
-          <span class="text-dark-300">{post.data.author}</span>
+          <span class="text-dark-300">{frontmatter.author}</span>
         </div>
       </header>
 
-      <!-- Content -->
       <div class="prose prose-invert prose-lg max-w-none
         prose-headings:text-white prose-headings:font-bold
         prose-a:text-nix-300 prose-a:no-underline hover:prose-a:text-nix-200
@@ -62,9 +63,8 @@ const { Content } = await post.render();
         <Content />
       </div>
 
-      <!-- Share / Nav -->
-      <div class="border-t border-white/5 mt-12 pt-8 flex justify-between">
-        <a href="/blog" class="text-dark-400 hover:text-nix-300 text-sm transition-colors">← All Articles</a>
+      <div class="border-t border-white/5 mt-12 pt-8">
+        <a href="/blog" class="text-dark-400 hover:text-nix-300 text-sm transition-colors">&larr; All Articles</a>
       </div>
     </div>
   </article>
