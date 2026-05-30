@@ -1,0 +1,89 @@
+---
+const services = [
+  {
+    title: 'Web Development',
+    description: 'High-performance websites built with modern frameworks. Blazing fast, SEO-optimized, and conversion-focused.',
+    icon: 'code',
+    features: ['React / Vue / Svelte / Astro', 'Tailwind CSS & Headless CMS', 'Server-side Rendering & SSG', 'E-commerce & Landing Pages'],
+  },
+  {
+    title: 'Web Applications',
+    description: 'Full-stack applications with robust architecture, real-time capabilities, and enterprise-level scalability.',
+    icon: 'app',
+    features: ['SaaS Platforms & Dashboards', 'Real-time Features & WebSockets', 'Authentication & Authorization', 'Payment Integrations'],
+  },
+  {
+    title: 'Mobile Apps',
+    description: 'Cross-platform mobile applications that deliver native-like experiences with shared codebases.',
+    icon: 'mobile',
+    features: ['React Native & Flutter', 'iOS & Android', 'App Store Deployment', 'Push Notifications & Offline'],
+  },
+  {
+    title: 'UI/UX Design',
+    description: 'User-centered design that balances aesthetics with functionality. Beautiful interfaces that users love.',
+    icon: 'design',
+    features: ['Wireframing & Prototyping', 'Design Systems', 'User Research & Testing', 'Figma & Framer'],
+  },
+  {
+    title: 'API & Backend',
+    description: 'Scalable backend services, RESTful and GraphQL APIs, microservices architecture, and cloud infrastructure.',
+    icon: 'api',
+    features: ['Node.js & Python', 'REST & GraphQL APIs', 'PostgreSQL & MongoDB', 'AWS, Vercel & Cloudflare'],
+  },
+  {
+    title: 'AI Integration',
+    description: 'Integrate cutting-edge AI capabilities into your products — from chatbots to intelligent automation.',
+    icon: 'ai',
+    features: ['LLM Integration & RAG', 'AI Chatbots & Assistants', 'Image & Voice Processing', 'Custom AI Pipelines'],
+  },
+];
+---
+
+<section id="services" class="py-24 md:py-32">
+  <div class="container-main">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="text-nix-400 text-sm font-medium uppercase tracking-widest mb-4">What We Do</p>
+      <h2 class="text-3xl md:text-5xl font-bold text-white">Services</h2>
+      <p class="mt-4 text-dark-300 leading-relaxed">
+        End-to-end digital product development — from strategy and design to deployment and beyond.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((service, i) => (
+        <div class="group p-6 md:p-8 rounded-2xl glass hover:bg-white/[0.05] transition-all duration-500 hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-nix-500/10 border border-nix-500/20 flex items-center justify-center mb-5 group-hover:bg-nix-500/20 transition-colors">
+            {service.icon === 'code' && (
+              <svg class="w-6 h-6 text-nix-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            )}
+            {service.icon === 'app' && (
+              <svg class="w-6 h-6 text-nix-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            )}
+            {service.icon === 'mobile' && (
+              <svg class="w-6 h-6 text-nix-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            )}
+            {service.icon === 'design' && (
+              <svg class="w-6 h-6 text-nix-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+            )}
+            {service.icon === 'api' && (
+              <svg class="w-6 h-6 text-nix-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+            )}
+            {service.icon === 'ai' && (
+              <svg class="w-6 h-6 text-nix-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
+            )}
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">{service.title}</h3>
+          <p class="text-dark-400 text-sm leading-relaxed mb-4">{service.description}</p>
+          <ul class="space-y-1.5">
+            {service.features.map((f) => (
+              <li class="flex items-start gap-2 text-xs text-dark-400">
+                <svg class="w-3.5 h-3.5 text-nix-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

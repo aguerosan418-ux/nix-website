@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTA from '../components/CTA.astro';
+---
+
+<Layout title="Contact">
+  <section class="pt-32 pb-24">
+    <div class="container-main">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h1 class="text-4xl md:text-6xl font-bold text-white">Let's Talk</h1>
+          <p class="mt-4 text-dark-300 text-lg max-w-xl mx-auto">
+            Tell us about your project. We'll get back to you within 24 hours.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-10">
+          <!-- Contact info -->
+          <div class="md:col-span-2 space-y-6">
+            {[
+              { icon: 'mail', label: 'Email', value: 'hello@nix.dev' },
+              { icon: 'map', label: 'Location', value: 'Jakarta, Indonesia' },
+              { icon: 'clock', label: 'Response Time', value: 'Within 24 hours' },
+            ].map((item) => (
+              <div class="flex items-start gap-4 p-4 rounded-xl glass">
+                <div class="w-10 h-10 rounded-lg bg-nix-500/10 flex items-center justify-center shrink-0">
+                  {item.icon === 'mail' && (
+                    <svg class="w-5 h-5 text-nix-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                  )}
+                  {item.icon === 'map' && (
+                    <svg class="w-5 h-5 text-nix-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                  )}
+                  {item.icon === 'clock' && (
+                    <svg class="w-5 h-5 text-nix-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  )}
+                </div>
+                <div>
+                  <div class="text-dark-400 text-xs uppercase tracking-wider">{item.label}</div>
+                  <div class="text-white text-sm font-medium mt-0.5">{item.value}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Form -->
+          <form class="md:col-span-3 space-y-5" action="#" method="POST" data-netlify="true">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-dark-300 text-sm mb-2" for="name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-white/5 text-white placeholder-dark-500 focus:border-nix-500/50 focus:outline-none transition-colors text-sm"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label class="block text-dark-300 text-sm mb-2" for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-white/5 text-white placeholder-dark-500 focus:border-nix-500/50 focus:outline-none transition-colors text-sm"
+                  placeholder="you@example.com"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-dark-300 text-sm mb-2" for="project-type">Project Type</label>
+              <select
+                id="project-type"
+                name="project-type"
+                class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-white/5 text-dark-300 focus:border-nix-500/50 focus:outline-none transition-colors text-sm"
+              >
+                <option value="">Select a service</option>
+                <option value="website">Website</option>
+                <option value="webapp">Web Application</option>
+                <option value="mobile">Mobile App</option>
+                <option value="design">UI/UX Design</option>
+                <option value="api">API & Backend</option>
+                <option value="ai">AI Integration</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-dark-300 text-sm mb-2" for="budget">Budget Range</label>
+              <select
+                id="budget"
+                name="budget"
+                class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-white/5 text-dark-300 focus:border-nix-500/50 focus:outline-none transition-colors text-sm"
+              >
+                <option value="">Select range</option>
+                <option value="<10">&lt; Rp 10M</option>
+                <option value="10-30">Rp 10M - Rp 30M</option>
+                <option value="30-100">Rp 30M - Rp 100M</option>
+                <option value=">100">&gt; Rp 100M</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-dark-300 text-sm mb-2" for="message">Project Details</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-white/5 text-white placeholder-dark-500 focus:border-nix-500/50 focus:outline-none transition-colors text-sm resize-none"
+                placeholder="Tell us about your project, goals, and timeline..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full px-8 py-3.5 rounded-xl bg-nix-500 hover:bg-nix-400 text-white font-medium transition-all duration-300 shadow-lg shadow-nix-500/25 hover:shadow-nix-500/40"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,79 @@
+---
+// Navigation data
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 glass">
+  <div class="container-main flex items-center justify-between h-16 md:h-20">
+    <a href="/" class="flex items-center gap-2 group">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-nix-400 to-nix-600 flex items-center justify-center font-bold text-white text-sm">
+        N
+      </div>
+      <span class="text-lg font-bold tracking-tight text-white">nix</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm text-dark-300 hover:text-white transition-colors duration-300 relative group/nav"
+        >
+          {link.label}
+          <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-nix-400 transition-all duration-300 group-hover/nav:w-full"></span>
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href="/contact"
+      class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-nix-500 hover:bg-nix-400 text-white text-sm font-medium transition-all duration-300 shadow-lg shadow-nix-500/20 hover:shadow-nix-500/40 hover:-translate-y-0.5"
+    >
+      Start a Project
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+      </svg>
+    </a>
+
+    <!-- Mobile menu button -->
+    <button id="menu-toggle" class="md:hidden p-2 text-dark-300 hover:text-white transition-colors" aria-label="Toggle menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden hidden border-t border-white/5">
+    <div class="container-main py-4 flex flex-col gap-4">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm text-dark-300 hover:text-white transition-colors py-2"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/contact"
+        class="px-5 py-2.5 rounded-full bg-nix-500 hover:bg-nix-400 text-white text-sm font-medium text-center transition-all"
+      >
+        Start a Project
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  }
+</script>
